@@ -6,6 +6,7 @@ export function verifiedWechatLink(card){
 export function validateCard(card,{publish=false}={}){
  if(!/^[a-zA-Z0-9_-]{1,32}$/.test(card.id||''))throw new Error('名片编号无效')
  for(const [key,max]of Object.entries({name:40,role:80,company:120,phone:24,wechat:80,city:80,highlights:240}))if(typeof card[key]!=='string'||card[key].length>max)throw new Error('名片字段无效：'+key)
+ if(card.wechatAddTarget!==undefined&&(typeof card.wechatAddTarget!=='string'||!/^[-_a-zA-Z0-9+]{1,80}$/.test(card.wechatAddTarget)))throw new Error('微信添加目标格式无效')
  if(!card.name.trim())throw new Error('请填写姓名')
  if(card.phone&&!/^\+?[\d\s()-]{6,24}$/.test(card.phone))throw new Error('手机号格式无效')
  if(!/^assets\/qr\/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp)$/.test(card.wechatQr||''))throw new Error('请提供本地微信二维码图片')
